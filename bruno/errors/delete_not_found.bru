@@ -1,0 +1,21 @@
+meta {
+  name: ERR - DELETE id inexistant (404)
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/users/9999
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 404", function() {
+    expect(res.status).to.equal(404);
+  });
+
+  test("success est false", function() {
+    expect(res.body.success).to.equal(false);
+  });
+}

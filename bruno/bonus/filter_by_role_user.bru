@@ -1,0 +1,23 @@
+meta {
+  name: BONUS - GET filtre role=user
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/users?role=user
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Tous les résultats sont des users", function() {
+    res.body.data.forEach(function(user) {
+      expect(user.role).to.equal("user");
+    });
+  });
+}

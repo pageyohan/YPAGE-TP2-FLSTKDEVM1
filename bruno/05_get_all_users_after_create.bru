@@ -1,0 +1,25 @@
+meta {
+  name: 05 - GET all users (4 attendus)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("count vaut 4", function() {
+    expect(res.body.count).to.equal(4);
+  });
+
+  test("data contient 4 éléments", function() {
+    expect(res.body.data).to.have.lengthOf(4);
+  });
+}

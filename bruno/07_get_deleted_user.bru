@@ -1,0 +1,25 @@
+meta {
+  name: 07 - GET user supprimé (404)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/users/{{createdId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 404", function() {
+    expect(res.status).to.equal(404);
+  });
+
+  test("success est false", function() {
+    expect(res.body.success).to.equal(false);
+  });
+
+  test("message d'erreur présent", function() {
+    expect(res.body.message).to.equal("Utilisateur non trouvé");
+  });
+}

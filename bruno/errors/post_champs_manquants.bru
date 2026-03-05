@@ -1,0 +1,31 @@
+meta {
+  name: ERR - POST sans name ni email (400)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "role": "user"
+  }
+}
+
+tests {
+  test("Status 400", function() {
+    expect(res.status).to.equal(400);
+  });
+
+  test("success est false", function() {
+    expect(res.body.success).to.equal(false);
+  });
+
+  test("message d'erreur présent", function() {
+    expect(res.body.message).to.be.a("string");
+  });
+}

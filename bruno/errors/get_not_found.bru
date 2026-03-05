@@ -1,0 +1,25 @@
+meta {
+  name: ERR - GET id inexistant (404)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/users/9999
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 404", function() {
+    expect(res.status).to.equal(404);
+  });
+
+  test("success est false", function() {
+    expect(res.body.success).to.equal(false);
+  });
+
+  test("message Utilisateur non trouvé", function() {
+    expect(res.body.message).to.equal("Utilisateur non trouvé");
+  });
+}

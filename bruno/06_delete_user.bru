@@ -1,0 +1,21 @@
+meta {
+  name: 06 - DELETE user
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/users/{{createdId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 204", function() {
+    expect(res.status).to.equal(204);
+  });
+
+  test("Aucun corps de réponse", function() {
+    expect(res.body).to.be.empty;
+  });
+}

@@ -1,0 +1,33 @@
+meta {
+  name: ERR - POST email déjà utilisé (409)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Double Alice",
+    "email": "alice@example.com",
+    "role": "user"
+  }
+}
+
+tests {
+  test("Status 409", function() {
+    expect(res.status).to.equal(409);
+  });
+
+  test("success est false", function() {
+    expect(res.body.success).to.equal(false);
+  });
+
+  test("message email déjà utilisé", function() {
+    expect(res.body.message).to.equal("Cet email est déjà utilisé");
+  });
+}

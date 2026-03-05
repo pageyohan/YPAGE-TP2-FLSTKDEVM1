@@ -1,0 +1,27 @@
+meta {
+  name: BONUS - GET filtre role=admin
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/users?role=admin
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Tous les résultats sont des admins", function() {
+    res.body.data.forEach(function(user) {
+      expect(user.role).to.equal("admin");
+    });
+  });
+
+  test("count correspond au nombre de résultats", function() {
+    expect(res.body.count).to.equal(res.body.data.length);
+  });
+}

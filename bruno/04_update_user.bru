@@ -1,0 +1,39 @@
+meta {
+  name: 04 - PUT update user role
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/users/{{createdId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "role": "admin"
+  }
+}
+
+tests {
+  test("Status 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("success est true", function() {
+    expect(res.body.success).to.equal(true);
+  });
+
+  test("Le rôle a été mis à jour", function() {
+    expect(res.body.data.role).to.equal("admin");
+  });
+
+  test("L'id n'a pas changé", function() {
+    expect(res.body.data.id).to.equal(bru.getVar("createdId"));
+  });
+
+  test("createdAt n'a pas changé", function() {
+    expect(res.body.data.createdAt).to.be.a("string");
+  });
+}

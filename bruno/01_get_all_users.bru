@@ -1,0 +1,29 @@
+meta {
+  name: 01 - GET all users
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("success est true", function() {
+    expect(res.body.success).to.equal(true);
+  });
+
+  test("count vaut 3", function() {
+    expect(res.body.count).to.equal(3);
+  });
+
+  test("data est un tableau de 3 éléments", function() {
+    expect(res.body.data).to.be.an("array").with.lengthOf(3);
+  });
+}

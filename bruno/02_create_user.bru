@@ -1,0 +1,51 @@
+meta {
+  name: 02 - POST create user
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Nouveau User",
+    "email": "nouveau@example.com",
+    "role": "user"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("createdId", res.body.data.id);
+  }
+}
+
+tests {
+  test("Status 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("success est true", function() {
+    expect(res.body.success).to.equal(true);
+  });
+
+  test("L'utilisateur a un id", function() {
+    expect(res.body.data.id).to.be.a("number");
+  });
+
+  test("name correspond", function() {
+    expect(res.body.data.name).to.equal("Nouveau User");
+  });
+
+  test("email correspond", function() {
+    expect(res.body.data.email).to.equal("nouveau@example.com");
+  });
+
+  test("createdAt est présent", function() {
+    expect(res.body.data.createdAt).to.be.a("string");
+  });
+}
