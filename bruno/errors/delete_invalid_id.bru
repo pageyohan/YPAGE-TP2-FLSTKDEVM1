@@ -1,0 +1,21 @@
+meta {
+  name: ERR - DELETE id invalide (400)
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/users/123
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status 400", function() {
+    expect(res.status).to.equal(400);
+  });
+
+  test("success est false", function() {
+    expect(res.body.success).to.equal(false);
+  });
+}

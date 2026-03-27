@@ -1,0 +1,27 @@
+meta {
+  name: ERR - PUT id invalide (400)
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/api/users/123
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "role": "admin"
+  }
+}
+
+tests {
+  test("Status 400", function() {
+    expect(res.status).to.equal(400);
+  });
+
+  test("success est false", function() {
+    expect(res.body.success).to.equal(false);
+  });
+}

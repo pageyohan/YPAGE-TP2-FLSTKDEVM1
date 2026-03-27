@@ -20,7 +20,7 @@ tests {
   });
 
   test("L'id correspond", function() {
-    expect(res.body.data.id).to.equal(bru.getVar("createdId"));
+    expect(res.body.data._id).to.equal(bru.getVar("createdId"));
   });
 
   test("email correspond", function() {
