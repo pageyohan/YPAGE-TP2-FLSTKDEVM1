@@ -11,9 +11,7 @@ function App() {
   const [error, setError] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
 
-  useEffect(() => {
-    fetchUsers()
-  }, [])
+  useEffect(() => { fetchUsers() }, [])
 
   async function fetchUsers() {
     try {
@@ -21,7 +19,7 @@ function App() {
       setError(null)
       const res = await userService.getAll()
       setUsers(res.data.data)
-    } catch (err) {
+    } catch {
       setError("Impossible de contacter le serveur.")
     } finally {
       setLoading(false)
@@ -31,7 +29,8 @@ function App() {
   async function handleCreate(formData) {
     const res = await userService.create(formData)
     setUsers(prev => [...prev, res.data.data])
-    showSuccess("Utilisateur créé !")
+    setSuccessMessage("Utilisateur créé !")
+    setTimeout(() => setSuccessMessage(null), 2000)
   }
 
   async function handleDelete(id) {
@@ -40,20 +39,13 @@ function App() {
     setUsers(prev => prev.filter(u => u._id !== id))
   }
 
-  function showSuccess(msg) {
-    setSuccessMessage(msg)
-    setTimeout(() => setSuccessMessage(null), 2000)
-  }
-
   return (
-    <div className="app">
+    <div>
       <Navbar count={users.length} />
-      <div className="app-content">
-        {successMessage && <div className="success-message">{successMessage}</div>}
-        {error && <div className="error-banner">{error}</div>}
-        <UserForm onSubmit={handleCreate} />
-        <UserList users={users} loading={loading} error={error} onDelete={handleDelete} />
-      </div>
+      {successMessage && <p style={{ color: 'green' }}>{successMessage}</p>}
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+      <UserForm onSubmit={handleCreate} />
+      <UserList users={users} loading={loading} error={error} onDelete={handleDelete} />
     </div>
   )
 }
