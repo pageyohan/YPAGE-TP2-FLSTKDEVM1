@@ -132,43 +132,43 @@ Les requêtes sont numérotées et à exécuter dans l'ordre. Le `_id` de l'util
 
 ### 01 — GET /api/users — Liste initiale (3 utilisateurs)
 
-![GET all users](captures-tp3/1.png)
+![GET all users](captures-tp3/01%20GET%20AllUsers.png)
 
 ---
 
 ### 02 — POST /api/users — Création d'un utilisateur
 
-![POST create user](captures-tp3/2.png)
+![POST create user](captures-tp3/02%20POST%20create%20user.png)
 
 ---
 
 ### 03 — GET /api/users/:id — Récupération par _id
 
-![GET user by id](captures-tp3/3.png)
+![GET user by id](captures-tp3/03%20GET%20user%20by%20id.png)
 
 ---
 
 ### 04 — PUT /api/users/:id — Mise à jour du rôle
 
-![PUT update user](captures-tp3/4.png)
+![PUT update user](captures-tp3/04%20PUT%20update%20user%20by%20id.png)
 
 ---
 
 ### 05 — GET /api/users — Liste après création (4 utilisateurs)
 
-![GET all users after create](captures-tp3/5.png)
+![GET all users after create](captures-tp3/05%20GET%20AllUsers.png)
 
 ---
 
 ### 06 — DELETE /api/users/:id — Suppression
 
-![DELETE user](captures-tp3/6.png)
+![DELETE user](captures-tp3/06%20DELETE%20user%20by%20id.png)
 
 ---
 
 ### 07 — GET /api/users/:id — Vérification suppression (404)
 
-![GET deleted user](captures-tp3/7.png)
+![GET deleted user](captures-tp3/07%20GET%20user%20supprime%20by%20id.png)
 
 ---
 
@@ -176,31 +176,31 @@ Les requêtes sont numérotées et à exécuter dans l'ordre. Le `_id` de l'util
 
 ### POST avec email déjà utilisé → 409 Conflict
 
-![POST email dupliqué](captures-tp3/erreurs/1.png)
+![POST email dupliqué](captures-tp3/erreurs/01%20POST%20email%20duplique.png)
 
 ---
 
 ### GET avec _id invalide → 400 Bad Request
 
-![GET id invalide](captures-tp3/erreurs/2.png)
+![GET id invalide](captures-tp3/erreurs/02%20GET%20id%20invalide.png)
 
 ---
 
 ### GET avec _id valide mais inexistant → 404 Not Found
 
-![GET id inexistant](captures-tp3/erreurs/3.png)
+![GET id inexistant](captures-tp3/erreurs/03%20GET%20id%20inexistant.png)
 
 ---
 
 ### PUT avec _id invalide → 400 Bad Request
 
-![PUT id invalide](captures-tp3/erreurs/4.png)
+![PUT id invalide](captures-tp3/erreurs/04%20PUT%20id%20invalide.png)
 
 ---
 
 ### DELETE avec _id invalide → 400 Bad Request
 
-![DELETE id invalide](captures-tp3/erreurs/5.png)
+![DELETE id invalide](captures-tp3/erreurs/05%20DELETE%20id%20invalide.png)
 
 ---
 
