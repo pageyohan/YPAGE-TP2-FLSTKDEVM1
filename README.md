@@ -1,7 +1,7 @@
 # YPAGE-TP2-FLSTKDEVM1
 
-**TP Séance n°2 & n°3 — Backend Fundamentals + Base de données & ORM**
-HTTP · REST · CRUD · Express · MongoDB · Mongoose · Bruno
+**TP Séances n°2, 3 & 4 — Backend · ORM · Frontend React**
+HTTP · REST · CRUD · Express · MongoDB · Mongoose · React · Vite · axios · Bruno
 
 **Auteur :** Yohan PAGE
 
@@ -13,15 +13,18 @@ API REST complète pour la gestion d'utilisateurs, développée avec Node.js et 
 
 - **TP2 :** données stockées en mémoire (tableau JavaScript), architecture MVC.
 - **TP3 :** données persistées dans MongoDB via Mongoose, controller adapté en async/await.
+- **TP4 :** frontend React (Vite) connecté à l'API, composants, state, axios.
 
 ---
 
 ## Stack technique
 
 - **Runtime :** Node.js
-- **Framework :** Express
+- **Framework backend :** Express
 - **Base de données :** MongoDB
 - **ORM :** Mongoose
+- **Framework frontend :** React + Vite
+- **HTTP client :** axios
 - **Tests API :** Bruno
 
 ---
@@ -49,9 +52,21 @@ TP2-FLKSTKDEVM1/
 │   │   └── local.bru
 │   ├── errors/
 │   └── bonus/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── UserCard.jsx
+│   │   │   ├── UserList.jsx
+│   │   │   └── UserForm.jsx
+│   │   ├── services/
+│   │   │   └── userService.js    # Appels API centralisés
+│   │   └── App.jsx               # Composant racine
+│   └── vite.config.js
 ├── captures/                     # Captures TP2
 ├── captures-tp3/                 # Captures TP3
 │   └── erreurs/
+├── captures-tp4/                 # Captures TP4
 └── README.md
 ```
 
@@ -77,6 +92,16 @@ npm start
 ```
 
 Le serveur démarre sur `http://localhost:3001`.
+
+### Frontend (TP4)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Le frontend démarre sur `http://localhost:5173`.
 
 ---
 
@@ -209,3 +234,47 @@ Les requêtes sont numérotées et à exécuter dans l'ordre. Le `_id` de l'util
 1. Créer un utilisateur via POST, noter son `_id`
 2. Redémarrer le serveur (`Ctrl+C` puis `npm start`)
 3. GET `/api/users/:id` avec le `_id` noté → l'utilisateur est toujours présent
+
+---
+
+## Scénario de test complet (TP4)
+
+### 01 — Liste des utilisateurs au chargement
+
+![liste chargement](captures-tp4/01%20liste%20chargement.png)
+
+---
+
+### 02 — Création d'un utilisateur via le formulaire
+
+![creation utilisateur](captures-tp4/02%20creation%20utilisateur.png)
+
+---
+
+### 03 — Suppression d'un utilisateur
+
+![suppression utilisateur](captures-tp4/03%20suppression%20utilisateur.png)
+
+---
+
+### 04 — Erreur validation champ vide
+
+![erreur champ vide](captures-tp4/04%20erreur%20champ%20vide.png)
+
+---
+
+### 05 — Erreur 409 email déjà utilisé
+
+![erreur email dupliqué](captures-tp4/05%20erreur%20email%20duplique.png)
+
+---
+
+### 06 — Erreur de connexion (backend coupé)
+
+![erreur backend coupé](captures-tp4/06%20erreur%20backend%20coup%C3%A9.png)
+
+---
+
+### 07 — Persistance des données après redémarrage
+
+![persistance après redémarrage](captures-tp4/07%20persistance%20apr%C3%A8s%20redemarrage.png)
