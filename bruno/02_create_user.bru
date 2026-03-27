@@ -20,7 +20,7 @@ body:json {
 
 script:post-response {
   if (res.status === 201) {
-    bru.setVar("createdId", res.body.data.id);
+    bru.setVar("createdId", res.body.data._id);
   }
 }
 
@@ -33,8 +33,8 @@ tests {
     expect(res.body.success).to.equal(true);
   });
 
-  test("L'utilisateur a un id", function() {
-    expect(res.body.data.id).to.be.a("number");
+  test("L'utilisateur a un _id", function() {
+    expect(res.body.data._id).to.be.a("string");
   });
 
   test("name correspond", function() {

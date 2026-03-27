@@ -30,7 +30,7 @@ tests {
   });
 
   test("L'id n'a pas changé", function() {
-    expect(res.body.data.id).to.equal(bru.getVar("createdId"));
+    expect(res.body.data._id).to.equal(bru.getVar("createdId"));
   });
 
   test("createdAt n'a pas changé", function() {
